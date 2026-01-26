@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Demo</title>
+  <style>
+    #ajav {
+      width: 60%;
+      margin: 20px auto;
+      text-align: center; /* hiptes-center */
+      border: 1px solid #ccc;
+      padding: 15px;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="loadText()">Lấy 3 đoạn văn bản</button>
+
+<div id="ajav"></div>
+
+<script>
+  function loadText() {
+    const type = "hiptes-center"; 
+    const paras = 3; 
+
+    fetch(`https://jsonplaceholder.typicode.com/posts?_limit=${paras}`)
+      .then(response => response.json())
+      .then(data => {
+        const ajavDiv = document.getElementById("ajav");
+        ajavDiv.innerHTML = "";
+
+        if (type === "hiptes-center") {
+          ajavDiv.style.textAlign = "center";
+        }
+
+        data.forEach(item => {
+
+          const p = document.createElement("p");
+          p.innerText = item.body;
+          ajavDiv.appendChild(p);
+        });
+      })
+      .catch(error => {
+        console.error("Lỗi:", error);
+      });
+  }
+</script>
+
+</body>
+</html>
